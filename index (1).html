@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banana Love — Eat it with Love</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FDF6E3;
+      --yellow: #FAEEDA;
+      --amber: #FAC775;
+      --brown-dark: #412402;
+      --brown-mid: #633806;
+      --brown-light: #854F0B;
+      --choc: #3B1A08;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--brown-dark);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(253, 246, 227, 0.92);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      border-bottom: 1px solid rgba(65,36,2,0.1);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--brown-dark);
+      letter-spacing: -0.5px;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      font-size: 14px;
+      color: var(--brown-mid);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--brown-dark); }
+
+    /* HERO */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, #FAC775 0%, transparent 70%);
+      top: -100px; right: -150px;
+      opacity: 0.4;
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, #F5C4B3 0%, transparent 70%);
+      bottom: -80px; left: -100px;
+      opacity: 0.35;
+      border-radius: 50%;
+    }
+    .hero-emoji {
+      font-size: 80px;
+      display: block;
+      margin-bottom: 1.5rem;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(56px, 10vw, 96px);
+      font-weight: 700;
+      color: var(--brown-dark);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span {
+      font-style: italic;
+      color: var(--brown-mid);
+    }
+    .hero-slogan {
+      font-size: 20px;
+      color: var(--brown-light);
+      margin-bottom: 2.5rem;
+      font-style: italic;
+      font-family: 'Playfair Display', serif;
+    }
+    .cta-btn {
+      background: var(--brown-dark);
+      color: var(--cream);
+      border: none;
+      padding: 16px 44px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .cta-btn:hover { background: var(--brown-mid); transform: translateY(-2px); }
+
+    /* SECTIONS */
+    section { padding: 5rem 2rem; max-width: 960px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--brown-light);
+      margin-bottom: 0.75rem;
+      text-align: center;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 700;
+      color: var(--brown-dark);
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    /* RECIPE STEPS */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .step-card {
+      background: #fff;
+      border: 1px solid rgba(65,36,2,0.1);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .step-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(65,36,2,0.1); }
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .step-emoji { font-size: 40px; margin-bottom: 0.75rem; display: block; }
+    .step-title { font-weight: 500; font-size: 17px; color: var(--brown-dark); margin-bottom: 6px; }
+    .step-desc { font-size: 14px; color: var(--brown-light); line-height: 1.6; }
+
+    /* TOPPINGS */
+    .toppings-section { background: var(--yellow); }
+    .toppings-section > * { max-width: 960px; margin-left: auto; margin-right: auto; }
+    .toppings-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+    .toppings-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+    .topping-pill {
+      background: #fff;
+      color: var(--brown-dark);
+      border-radius: 50px;
+      padding: 10px 22px;
+      font-size: 15px;
+      font-weight: 500;
+      border: 1px solid rgba(65,36,2,0.15);
+      transition: background 0.2s, transform 0.15s;
+      cursor: default;
+    }
+    .topping-pill:hover { background: var(--brown-dark); color: var(--cream); transform: scale(1.05); }
+
+    /* WHY US */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+    .why-card {
+      background: #fff;
+      border: 1px solid rgba(65,36,2,0.08);
+      border-radius: 16px;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+    }
+    .why-icon { font-size: 36px; margin-bottom: 0.75rem; display: block; }
+    .why-title { font-weight: 500; font-size: 15px; color: var(--brown-dark); margin-bottom: 4px; }
+    .why-desc { font-size: 13px; color: var(--brown-light); line-height: 1.5; }
+
+    /* CTA BAND */
+    .cta-band {
+      background: var(--brown-dark);
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+    .cta-band h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 5vw, 44px);
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+    .cta-band p { color: var(--amber); font-size: 18px; margin-bottom: 2rem; font-style: italic; }
+    .cta-btn-light {
+      background: var(--cream);
+      color: var(--brown-dark);
+      border: none;
+      padding: 16px 44px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .cta-btn-light:hover { background: var(--amber); transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer {
+      background: var(--choc);
+      color: rgba(253,246,227,0.6);
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 14px;
+    }
+    footer .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--cream);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    /* FADE IN */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 600px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { gap: 16px; }
+      section { padding: 3.5rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">🍌 Banana Love</div>
+    <ul class="nav-links">
+      <li><a href="#recette">La recette</a></li>
+      <li><a href="#toppings">Toppings</a></li>
+      <li><a href="#commander">Commander</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="hero-emoji">🍌🍫</span>
+    <h1>Banana <span>Love</span></h1>
+    <p class="hero-slogan">"Eat it with love"</p>
+    <a href="https://wa.me/212694701681?text=Bonjour%20Banana%20Love%20!%20Je%20voudrais%20commander%20%F0%9F%8D%8C" class="cta-btn" target="_blank">Commander maintenant</a>
+  </div>
+
+  <!-- RECETTE -->
+  <section id="recette">
+    <p class="section-label">Notre recette</p>
+    <h2 class="section-title">Simple. Gourmand. Inoubliable.</h2>
+    <div class="steps-grid">
+      <div class="step-card fade-in">
+        <span class="step-num">01</span>
+        <span class="step-emoji">🍌</span>
+        <p class="step-title">La banane fraîche</p>
+        <p class="step-desc">Sélectionnée à la maturité parfaite, douce et crémeuse.</p>
+      </div>
+      <div class="step-card fade-in">
+        <span class="step-num">02</span>
+        <span class="step-emoji">🍫</span>
+        <p class="step-title">Le chocolat fondant</p>
+        <p class="step-desc">Nappé généreusement, chaud et onctueux à souhait.</p>
+      </div>
+      <div class="step-card fade-in">
+        <span class="step-num">03</span>
+        <span class="step-emoji">✨</span>
+        <p class="step-title">Vos toppings</p>
+        <p class="step-desc">Personnalisez selon vos envies pour une expérience unique.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPPINGS -->
+  <div class="toppings-section" id="toppings">
+    <div class="toppings-wrap">
+      <p class="section-label">Personnalisez</p>
+      <h2 class="section-title">Choisissez vos toppings</h2>
+      <div class="toppings-grid">
+        <span class="topping-pill">🥜 Cacahuètes</span>
+        <span class="topping-pill">🍓 Fraises fraîches</span>
+        <span class="topping-pill">🥥 Noix de coco</span>
+        <span class="topping-pill">🍬 Caramel</span>
+        <span class="topping-pill">🍦 Chantilly</span>
+        <span class="topping-pill">🍪 Oreo</span>
+        <span class="topping-pill">🌰 Noisettes</span>
+        <span class="topping-pill">🍯 Miel</span>
+        <span class="topping-pill">🫐 Myrtilles</span>
+        <span class="topping-pill">🍩 Sprinkles</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY US -->
+  <section>
+    <p class="section-label">Pourquoi nous</p>
+    <h2 class="section-title">Fait avec amour, à chaque fois</h2>
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <span class="why-icon">🌿</span>
+        <p class="why-title">Ingrédients frais</p>
+        <p class="why-desc">Sélectionnés chaque matin pour une qualité maximale.</p>
+      </div>
+      <div class="why-card fade-in">
+        <span class="why-icon">❤️</span>
+        <p class="why-title">Fait avec amour</p>
+        <p class="why-desc">Chaque préparation est unique et réalisée avec passion.</p>
+      </div>
+      <div class="why-card fade-in">
+        <span class="why-icon">⚡</span>
+        <p class="why-title">Rapide & gourmand</p>
+        <p class="why-desc">Prêt en quelques minutes, plaisir instantané.</p>
+      </div>
+      <div class="why-card fade-in">
+        <span class="why-icon">🎨</span>
+        <p class="why-title">100% personnalisable</p>
+        <p class="why-desc">Votre combinaison de toppings, votre création.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <div class="cta-band" id="commander">
+    <h2>Prêt à craquer ?</h2>
+    <p>"Eat it with love"</p>
+    <a href="https://wa.me/212694701681?text=Bonjour%20Banana%20Love%20!%20Je%20voudrais%20commander%20%F0%9F%8D%8C" class="cta-btn-light" target="_blank">Commander maintenant</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="brand">🍌 Banana Love</span>
+    <p>Eat it with love &mdash; &copy; 2026. Tous droits réservés.</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 120);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
